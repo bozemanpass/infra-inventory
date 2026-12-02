@@ -53,7 +53,7 @@ inventory/
   bare-metal.md        servers (with storage) and workstations
   network.md           sites, subnets, routers, switches, access points, links
   virtual-machines.md
-  services/            one file per deployed app, plus an index
+  services/            one page per public service ("how is that hosted?"), plus an index
   cloud.md             one section per provider account
   dns.md               domains, registrars, expiry, subzones
   other-devices.md     printers, cameras, IoT, unidentified

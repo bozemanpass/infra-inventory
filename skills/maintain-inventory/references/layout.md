@@ -142,12 +142,23 @@ Short-lived VMs created by CI are not rows here; describe the pattern once in
 
 ## services/README.md
 
+Public services come first, because "how is that thing hosted?" is the most
+common question the inventory gets. The table is the at-a-glance answer; each
+service's own page is the full one.
+
 ```markdown
 # Services
 
-| Service | URL | Runs on | Status | Last verified |
-|---|---|---|---|---|
-| [shop](shop.md) | https://shop.example.com | VM `web1` | Live | 2026-02-01 |
+## Public services
+
+Things we host that people outside can reach. Each has its own page answering
+"how is that hosted?" in one place.
+
+| Service | URL | Source repository | Hosted on | DNS zone (hosted at) | Deployment directory | Status | Last verified |
+|---|---|---|---|---|---|---|---|
+| [shop](shop.md) | https://shop.example.com | `example-org/shop` | compose on VM `web1` (<provider>, <account>) | `example.com` (<DNS provider>) | `~/deployments/shop` on `admin-pc` | Live | 2026-02-01 |
+| [docs site](docs-site.md) | https://docs.example.com | `example-org/docs` | <static hosting> | `example.com` (<DNS provider>) | none; push to `main` | Live | 2026-02-01 |
+| [newapp](newapp.md) | ? | `example-org/newapp` | ? | ? | ? | Planned | n/a |
 
 ## Infrastructure services
 
@@ -162,28 +173,52 @@ Short-lived VMs created by CI are not rows here; describe the pattern once in
 |---|---|---|---|
 ```
 
+Status is one of Planned, Live, Broken or Retired. A planned service gets a
+row and a page as soon as it is known about, with `?` for what is undecided;
+that way the page is filled in during the deployment instead of afterwards.
+Temporary demos do not get rows; say in one line where they are served from.
+
 ### services/<name>.md
+
+Every page asks the same questions in the same order, so a reader always
+knows where to look and a missing answer is visible as a `?`. Copy an
+existing page when adding a service.
 
 ```markdown
 # shop
 
-| Field | Value |
+How it is hosted, in one place.
+
+| Question | Answer |
 |---|---|
+| What is it? | One line a newcomer would understand |
 | Status | Live |
 | URL | https://shop.example.com |
-| Runs on | VM [`web1`](../virtual-machines.md), how (compose, k8s namespace, systemd unit) |
-| Components | containers or processes, with image names |
-| Deployed version | commit or tag, and the date |
-| Source | repository |
-| TLS | how certificates are issued and renewed |
-| Storage | where its data lives; whether it is backed up |
-| Deploy tool | the command, and where its config or deployment directory is kept |
-| First deployed | date |
-| Last verified | date |
+| Source repository | `example-org/shop` on <host>, branch if not the default |
+| Deployed version | Commit or tag, and the date it was deployed |
+| Container images | Image names (not digests) |
+| Hosted on | VM [`web1`](../virtual-machines.md): provider, account ([cloud.md](../cloud.md)), and how it runs there (compose project, k8s namespace, systemd unit) |
+| Shares the host with | Other services on the same machine or cluster |
+| DNS name | The record and what it points at |
+| DNS zone | The zone, where it is hosted (provider and account), and where the parent domain is registered ([dns.md](../dns.md)) |
+| TLS | Who issues the certificate, how it renews, current expiry |
+| Data | Where its data lives, and whether it is backed up (and if not, that this is a decision) |
+| Deploy tool | The tool or pipeline |
+| Deployment directory | Machine and path of any spec or generated deployment files, and whether they are in git |
+| How to operate it | The command to update or restart it |
+| Access to the host | User, which key (by location, never the key), where the kubeconfig is |
+| First deployed | Date |
+| Last verified | Date, and what was checked (for example "answers HTTP 200") |
 
 ## Notes
-- Anything a person redeploying this would need and could not guess.
+- Anything a person redeploying this would need and could not guess:
+  hand edits, coupling to another service, past incidents.
 ```
+
+Use "none" where a question does not apply (a static site has no deployment
+directory) so it reads as answered. Things worth flagging on a page: a
+deployment directory that exists on one workstation only, credentials or
+config shared with another service, and data that is not backed up.
 
 ## cloud.md
 

@@ -54,7 +54,8 @@ for each file.
 | `bare-metal.md` | Physical servers (with a storage section) and workstations |
 | `network.md` | Locations, subnets, provider address blocks, internet connections, routers, switches, wifi access points, links between sites |
 | `virtual-machines.md` | VMs, cloud and self-hosted |
-| `services/README.md` | Index of deployed apps and infrastructure services, and a "Retired" table; one further file per service that needs more than a row |
+| `services/README.md` | A "Public services" table (URL, source repository, hosting, DNS zone, deployment directory), infrastructure services, and a "Retired" table |
+| `services/<name>.md` | One page per public service answering "how is that hosted?" in one place, with the same questions in the same order on every page |
 | `cloud.md` | One section per provider account: purpose, cost, what is in it, who can access it |
 | `dns.md` | Every domain (registrar, expiry, where hosted, purpose) and every subzone |
 | `other-devices.md` | Printers, cameras, power, consumer and IoT devices, and anything unidentified |
@@ -116,6 +117,12 @@ changed something the inventory covers:
 A new asset gets a full row with `?` in every cell you do not know, not a
 partial row.
 
+When a service is deployed, or is about to be, give it a row in the "Public
+services" table and its own page copied from an existing one, even if most
+answers are still `?`. Fill the page in as the deployment happens: that is
+when the source commit, the host, the DNS record and the deployment directory
+are all in front of you. Check the service answers before writing "Live".
+
 ## Open items
 
 `README.md` ends with a table of maintenance tasks and follow-ups:
@@ -152,7 +159,7 @@ Common questions and where the answers are:
 |---|---|
 | What needs doing at a site? | Open items in `README.md`, filtered by location |
 | What runs on a machine? | Its row, then `services/README.md` for anything listing it under "Runs on" |
-| Where is an app deployed and how do I redeploy it? | Its file in `services/` |
+| How is that app hosted? Where is its source, its DNS, its deployment directory? How do I redeploy it? | Its page in `services/`, which answers all of these in one table |
 | What does an account cost and what is in it? | `cloud.md` |
 | When does a domain expire, and where is its DNS? | `dns.md` |
 | What is this address? | Search all files for the address |

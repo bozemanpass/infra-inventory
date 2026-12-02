@@ -89,7 +89,10 @@ Before scanning anything, read what is on the machine you are running on:
 - Your own notes from earlier sessions.
 
 This usually yields the services section and the names of the important
-servers before any packet is sent.
+servers before any packet is sent. For each deployed app, start its page in
+`services/` straight away (source repository, host, URL, DNS zone, deployment
+directory), and note any deployment directory that exists only on this one
+machine.
 
 ## 2. Local networks
 
