@@ -1,0 +1,13 @@
+{
+  "name": "infra-inventory",
+  "displayName": "Infra Inventory",
+  "description": "Agent skills for building and maintaining an inventory of machines, network gear, cloud accounts, domains and deployed services as Markdown files in a git repository",
+  "author": {
+    "name": "Bozeman Pass, Inc.",
+    "url": "https://github.com/bozemanpass"
+  },
+  "homepage": "https://github.com/bozemanpass/infra-inventory",
+  "repository": "https://github.com/bozemanpass/infra-inventory",
+  "license": "AGPL-3.0",
+  "keywords": ["inventory", "infrastructure", "asset-management", "network", "dns", "cloud", "documentation"]
+}

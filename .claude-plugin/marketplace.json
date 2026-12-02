@@ -1,0 +1,17 @@
+{
+  "name": "infra-inventory",
+  "owner": {
+    "name": "Bozeman Pass, Inc.",
+    "url": "https://github.com/bozemanpass"
+  },
+  "description": "Skills for keeping an infrastructure inventory in git",
+  "plugins": [
+    {
+      "name": "infra-inventory",
+      "source": "./",
+      "description": "Build and maintain an inventory of machines, network gear, cloud accounts, domains and deployed services as Markdown in a git repository",
+      "category": "operations",
+      "tags": ["inventory", "infrastructure", "network", "dns", "cloud"]
+    }
+  ]
+}
